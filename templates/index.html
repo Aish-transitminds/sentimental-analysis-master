@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sentiment Pulse - Advanced Deep Learning Analytics</title>
+      <!-- Google Fonts -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      
+      <style>
+                :root {
+                              --bg-color: #0b0f19;
+                              --card-bg: rgba(17, 24, 39, 0.7);
+                              --card-border: rgba(255, 255, 255, 0.08);
+                              --text-primary: #f3f4f6;
+                              --text-secondary: #9ca3af;
+
+                              --primary: #6366f1;
+                              --primary-glow: rgba(99, 102, 241, 0.15);
+                              --accent: #a855f7;
+
+                              --positive: #10b981;
+                              --positive-glow: rgba(16, 185, 129, 0.15);
+                              --neutral: #6b7280;
+                              --neutral-glow: rgba(107, 114, 128, 0.15);
+                              --negative: #ef4444;
+                              --negative-glow: rgba(239, 68, 68, 0.15);
+
+                              --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                * {
+                              box-sizing: border-box;
+                              margin: 0;
+                              padding: 0;
+                }
+
+                body {
+                              font-family: 'Plus Jakarta Sans', sans-serif;
+                              background-color: var(--bg-color);
+                              color: var(--text-primary);
+                              min-height: 100vh;
+                              display: flex;
+                              flex-direction: column;
+                              background-image: 
+                                                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+                                                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+                              background-attachment: fixed;
+                }
+
+                header {
+                              text-align: center;
+                              padding: 4rem 1rem 2rem 1rem;
+                              position: relative;
+                }
+
+                .logo-container {
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              gap: 0.75rem;
+                              margin-bottom: 0.75rem;
+                }
+
+                .logo-icon {
+                              width: 2.5rem;
+                              height: 2.5rem;
+                              background: linear-gradient(135deg, var(--primary), var(--accent));
+                              border-radius: 0.75rem;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              box-shadow: 0 8px 20px var(--primary-glow);
+                }
+
+                .logo-icon svg {
+                              width: 1.5rem;
+                              height: 1.5rem;
+                              fill: white;
+                }
+
+                h1 {
+                              font-family: 'Outfit', sans-serif;
+                              font-size: 2.5rem;
+                              font-weight: 800;
+                              background: linear-gradient(135deg, #fff 30%, var(--text-secondary));
+                              -webkit-background-clip: text;
+                              -webkit-text-fill-color: transparent;
+                              letter-spacing: -0.03em;
+                }
+
+                .subtitle {
+                              color: var(--text-secondary);
+                              font-size: 1.1rem;
+                              max-width: 600px;
+                              margin: 0 auto;
+                              line-height: 1.6;
+                              font-weight: 300;
+                }
+
+                main {
+                              flex: 1;
+                              padding: 2rem 1rem;
+                              position: relative;
+                              z-index: 1;
+                }
+
+                .container {
+                              max-width: 1200px;
+                              margin: 0 auto;
+                              display: grid;
+                              grid-template-columns: 1fr;
+                              gap: 2rem;
+                }
+
+                @media (min-width: 992px) {
+                              .container {
+                                                grid-template-columns: 1.2fr 1fr;
+                                                align-items: start;
+                              }
+                }
+
+                .card {
+                              background: var(--card-bg);
+                              border: 1px solid var(--card-border);
+                              border-radius: 1.25rem;
+                              padding: 2rem;
+                              box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+                              backdrop-filter: blur(12px);
+                              -webkit-backdrop-filter: blur(12px);
+                              transition: var(--transition);
+                              position: relative;
+                              overflow: hidden;
+                }
+
+                .card::before {
+                              content: '';
+                              position: absolute;
+                              top: 0;
+                              left: 0;
+                              right: 0;
+                              height: 2px;
+                              background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+                }
+
+                .card:hover {
+                              border-color: rgba(255, 255, 255, 0.12);
+                              box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+                }
+
+                .tabs-header {
+                              display: flex;
+                              gap: 1rem;
+                              margin-bottom: 2rem;
+                              border-bottom: 1px solid var(--card-border);
+                              padding-bottom: 1rem;
+                }
+
+                .tab-btn {
+                              background: none;
+                              border: none;
+                              color: var(--text-secondary);
+                              padding: 0.5rem 1rem;
+                              font-size: 0.95rem;
+                              font-weight: 500;
+                              cursor: pointer;
+                              transition: var(--transition);
+                              display: flex;
+                              align-items: center;
+                              gap: 0.5rem;
+                              border-radius: 0.5rem;
+                              position: relative;
+                }
+
+                .tab-btn:hover {
+                              color: var(--text-primary);
+                              background: rgba(255, 255, 255, 0.03);
+                }
+
+                .tab-btn.active {
+                              color: var(--primary);
+                              background: var(--primary-glow);
+                }
+
+                .tab-content {
+                              display: none;
+                }
+
+                .tab-content.active {
+                              display: block;
+                              animation: fadeIn 0.4s ease;
+                }
+
+                @keyframes fadeIn {
+                              from { opacity: 0; transform: translateY(4px); }
+                              to { opacity: 1; transform: translateY(0); }
+                }
+
+                label {
+                              display: block;
+                              margin-bottom: 0.75rem;
+                              color: var(--text-secondary);
+                              font-size: 0.9rem;
+                              font-weight: 500;
+                }
+
+                textarea {
+                              width: 100%;
+                              background: rgba(0, 0, 0, 0.2);
+                              border: 1px solid var(--card-border);
+                              border-radius: 0.75rem;
+                              padding: 1rem;
+                              color: var(--text-primary);
+                              font-family: inherit;
+                              font-size: 0.95rem;
+                              resize: vertical;
+                              transition: var(--transition);
+                              outline: none;
+                              margin-bottom: 1.5rem;
+                }
+
+                textarea:focus {
+                              border-color: var(--primary);
+                              box-shadow: 0 0 0 3px var(--primary-glow);
+                              background: rgba(0, 0, 0, 0.3);
+                }
+
+                .btn-submit {
+                              width: 100%;
+                              background: linear-gradient(135deg, var(--primary), var(--accent));
+                              border: none;
+                              border-radius: 0.75rem;
+                              padding: 1rem;
+                              color: white;
+                              font-family: inherit;
+                              font-size: 1rem;
+                              font-weight: 600;
+                              cursor: pointer;
+                              transition: var(--transition);
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              gap: 0.5rem;
+                              box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+                }
+
+                .btn-submit:hover:not(:disabled) {
+                              transform: translateY(-1px);
+                              box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+                              filter: brightness(1.1);
+                }
+
+                .btn-submit:active:not(:disabled) {
+                              transform: translateY(1px);
+                }
+
+                .btn-submit:disabled {
+                              background: var(--neutral);
+                              cursor: not-allowed;
+                              opacity: 0.6;
+                              box-shadow: none;
+                }
+
+                .url-input-group {
+                              display: flex;
+                              gap: 0.75rem;
+                              margin-bottom: 1.5rem;
+                }
+
+                .url-input-group input {
+                              flex: 1;
+                              background: rgba(0, 0, 0, 0.2);
+                              border: 1px solid var(--card-border);
+                              border-radius: 0.75rem;
+                              padding: 1rem;
+                              color: var(--text-primary);
+                              font-family: inherit;
+                              font-size: 0.95rem;
+                              outline: none;
+                              transition: var(--transition);
+                }
+
+                .url-input-group input:focus {
+                              border-color: var(--primary);
+                              box-shadow: 0 0 0 3px var(--primary-glow);
+                              background: rgba(0, 0, 0, 0.3);
+                }
+
+                .btn-url-fetch {
+                              background: rgba(255, 255, 255, 0.05);
+                              border: 1px solid var(--card-border);
+                              border-radius: 0.75rem;
+                              padding: 0 1.5rem;
+                              color: var(--text-primary);
+                              font-family: inherit;
+                              font-size: 0.95rem;
+                              font-weight: 600;
+                              cursor: pointer;
+                              transition: var(--transition);
+                              white-space: nowrap;
+                }
+
+                .btn-url-fetch:hover:not(:disabled) {
+                              background: rgba(255, 255, 255, 0.08);
+                              border-color: rgba(255, 255, 255, 0.15);
+                }
+
+                .btn-url-fetch:disabled {
+                              opacity: 0.5;
+                              cursor: not-allowed;
+                }
+
+                /* Results Panel */
+                .results-wrapper {
+                              position: relative;
+                              min-height: 400px;
+                }
+
+                .placeholder-results {
+                              position: absolute;
+                              inset: 0;
+                              display: flex;
+                              flex-direction: column;
+                              align-items: center;
+                              justify-content: center;
+                              color: var(--text-secondary);
+                              text-align: center;
+                              padding: 2rem;
+                              transition: var(--transition);
+                }
+
+                .placeholder-results svg {
+                              width: 4rem;
+                              height: 4rem;
+                              stroke: var(--text-secondary);
+                              opacity: 0.3;
+                              margin-bottom: 1rem;
+                }
+
+                .placeholder-results p {
+                              max-width: 280px;
+                              font-size: 0.95rem;
+                              line-height: 1.5;
+                }
+
+                .results-container {
+                              display: none;
+                              flex-direction: column;
+                              gap: 2rem;
+                              animation: fadeIn 0.5s ease;
+                }
+
+                .sentiment-badge-wrapper {
+                              text-align: center;
+                              margin-bottom: 0.5rem;
+                }
+
+                .badge-title {
+                              font-size: 0.85rem;
+                              text-transform: uppercase;
+                              letter-spacing: 0.1em;
+                              color: var(--text-secondary);
+                              font-weight: 600;
+                              margin-bottom: 0.5rem;
+                              display: block;
+                }
+
+                .sentiment-value {
+                              font-size: 2.25rem;
+                              font-weight: 800;
+                              font-family: 'Outfit', sans-serif;
+                              letter-spacing: -0.02em;
+                              display: inline-block;
+                              padding: 0.25rem 1.5rem;
+                              border-radius: 1rem;
+                              position: relative;
+                }
+
+                .sentiment-value::after {
+                              content: '';
+                              position: absolute;
+                              inset: 0;
+                              border-radius: inherit;
+                              padding: 1.5px;
+                              background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+                              -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                              -webkit-mask-composite: xor;
+                              mask-composite: exclude;
+                              pointer-events: none;
+                }
+
+                /* Sentiment Specific Styling */
+                .sentiment-value.positive {
+                              color: var(--positive);
+                              background: var(--positive-glow);
+                              box-shadow: 0 4px 20px 0 var(--positive-glow);
+                }
+
+                .sentiment-value.neutral {
+                              color: var(--neutral);
+                              background: var(--neutral-glow);
+                              box-shadow: 0 4px 20px 0 var(--neutral-glow);
+  }
+
+                .sentiment-value.negative {
+                              color: var(--negative);
+                              background: var(--negative-glow);
+                              box-shadow: 0 4px 20px 0 var(--negative-glow);
+                }
+
+                .scores-list {
+                              display: flex;
+                              flex-direction: column;
+                              gap: 1.25rem;
+                }
+
+                .score-row {
+                              display: flex;
+                              flex-direction: column;
+                              gap: 0.5rem;
+                }
+
+                .score-info {
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: center;
+                              font-size: 0.95rem;
+                }
+
+                .score-label {
+                              display: flex;
+                              align-items: center;
+                              gap: 0.5rem;
+                              font-weight: 600;
+                }
+
+                .bar-container {
+                              height: 0.5rem;
+                              background: rgba(255, 255, 255, 0.05);
+                              border-radius: 999px;
+                              overflow: hidden;
+                              border: 1px solid rgba(255, 255, 255, 0.03);
+                }
+
+                .bar-fill {
+                              height: 100%;
+                              width: 0%;
+                              border-radius: 999px;
+                              transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+
+                .bar-fill.positive { background: var(--positive); }
+                .bar-fill.neutral { background: var(--neutral); }
+                .bar-fill.negative { background: var(--negative); }
+
+                /* Loading Overlay */
+                .loading-overlay {
+                              position: absolute;
+                              inset: 0;
+                              background: rgba(11, 15, 25, 0.8);
+                              backdrop-filter: blur(4px);
+                              -webkit-backdrop-filter: blur(4px);
+                              display: none;
+                              flex-direction: column;
+                              align-items: center;
+                              justify-content: center;
+                              gap: 1rem;
+                              z-index: 10;
+                              transition: var(--transition);
+                }
+
+                .spinner {
+                              width: 2.5rem;
+                              height: 2.5rem;
+                              border: 3px solid rgba(99, 102, 241, 0.1);
+                              border-radius: 50%;
+                              border-top-color: var(--primary);
+                              animation: spin 1s linear infinite;
+                }
+
+                @keyframes spin {
+                              to { transform: rotate(360deg); }
+                }
+
+                .loading-text {
+                              font-size: 0.95rem;
+                              color: var(--text-secondary);
+                              font-weight: 500;
+                }
+
+                /* Error Message */
+                .error-message {
+                              display: none;
+                              background: var(--negative-glow);
+                              border: 1px solid rgba(239, 68, 68, 0.2);
+                              color: #fca5a5;
+                              padding: 1rem;
+                              border-radius: 0.75rem;
+                              margin-bottom: 1.5rem;
+                              font-size: 0.9rem;
+                              align-items: flex-start;
+                              gap: 0.75rem;
+                              animation: fadeIn 0.4s ease;
+                }
+
+                .error-message svg {
+                              width: 1.25rem;
+                              height: 1.25rem;
+                              stroke: var(--negative);
+                              flex-shrink: 0;
+                              margin-top: 0.1rem;
+                }
+
+                /* Footer */
+                footer {
+                              text-align: center;
+                              padding: 4rem 1rem 2rem 1rem;
+                              color: var(--text-secondary);
+                              font-size: 0.85rem;
+                              border-top: 1px solid var(--card-border);
+                              margin-top: auto;
+                              background: rgba(11, 15, 25, 0.4);
+                }
+
+                footer p {
+                              max-width: 600px;
+                              margin: 0 auto;
+                              line-height: 1.6;
+                }
+
+            </style>
+  </head>
+  <body>
+        <header>
+                  <div class="logo-container">
+                                <div class="logo-icon">
+                                                  <svg viewBox="0 0 24 24">
+                                                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10h3l-4 4-4-4h3V8h2v4z"/>
+                                                  </svg>svg>
+                                </div>div>
+                                <h1>Sentiment Pulse</h1>
+                  </div>div>
+                <p class="subtitle">Deep learning models analyzing sentence emotional variance in real-time</p>p>
+        </header>
+  
+      <main>
+                <div class="container">
+                              <!-- Input Panel -->
+                              <div class="card">
+                                                <div class="tabs-header">
+                                                                      <button class="tab-btn active" onclick="switchTab('text-tab')">
+                                                                                                <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                                                                  </svg>svg>
+                                                                                                Text Input
+                                                                      </button>button>
+                                                                      <button class="tab-btn" onclick="switchTab('url-tab')">
+                                                                                                <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                                                                                                  </svg>svg>
+                                                                                                URL Analysis
+                                                                      </button>button>
+                                                </div>div>
+
+                                                <!-- Text Tab -->
+                                                <div id="text-tab" class="tab-content active">
+                                                                      <label for="textInput">Enter text for analysis</label>label>
+                                                                      <textarea id="textInput" rows="6" placeholder="Type or paste your content here... (e.g., 'The service was incredibly fast and the staff was extremely friendly, but the prices were a bit high.')"></textarea>
+                                                                      <button class="btn-submit" id="submitText" onclick="analyzeText()">
+                                                                                                <span>Analyze Sentiment</span>
+                                                                                              <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                                                                                </svg>svg>
+                                                                      </button>button>
+                                                </div>div>
+                              
+                                              <!-- URL Tab -->
+                                              <div id="url-tab" class="tab-content">
+                                                                  <label for="urlInput">Enter article or webpage URL</label>label>
+                                                                  <div class="url-input-group">
+                                                                                          <input type="url" id="urlInput" placeholder="https://example.com/article" />
+                                                                  </div>div>
+                                                                  <button class="btn-submit" id="submitUrl" onclick="analyzeUrl()">
+                                                                                          <span>Fetch & Analyze</span>
+                                                                                          <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                                                                            </svg>svg>
+                                                                  </button>button>
+                                              </div>div>
+                              </div>div>
+                
+                            <!-- Results Panel -->
+                            <div class="card" style="min-height: 450px;">
+                                            <div class="loading-overlay" id="loadingOverlay">
+                                                                <div class="spinner"></div>div>
+                                                                <div class="loading-text" id="loadingText">Analyzing input...</div>div>
+                                            </div>div>
+                            
+                                            <div class="error-message" id="errorMessage">
+                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                                                </svg>svg>
+                                                                <span id="errorText">An error occurred during analysis.</span>
+                                            </div>div>
+                            
+                                            <div class="placeholder-results" id="placeholderResults">
+                                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                                                </svg>svg>
+                                                                <p>Enter text or a URL and run analysis to visualize real-time sentiment metrics.</p>
+                                            </div>div>
+                            
+                                            <div class="results-container" id="resultsContainer">
+                                                                <div class="sentiment-badge-wrapper">
+                                                                                        <span class="badge-title">Overall Sentiment</span>
+                                                                                        <div class="sentiment-value positive" id="sentimentBadge">Positive</div>div>
+                                                                </div>div>
+                                            
+                                                                <div class="scores-list">
+                                                                                        <!-- Positive Score -->
+                                                                                        <div class="score-row">
+                                                                                                                    <div class="score-info">
+                                                                                                                                                    <span class="score-label">
+                                                                                                                                                                                        <span style="display:inline-block;width:0.75rem;height:0.75rem;border-radius:50%;background:var(--positive)"></span>
+                                                                                                                                                                                        Positive
+                                                                                                                                                      </span>
+                                                                                                                                                    <span id="positiveScoreValue">0%</span>
+                                                                                                                      </div>div>
+                                                                                                                    <div class="bar-container">
+                                                                                                                                                    <div class="bar-fill positive" id="positiveBar" style="width: 0%"></div>div>
+                                                                                                                      </div>div>
+                                                                                          </div>div>
+                                                                
+                                                                                        <!-- Neutral Score -->
+                                                                                        <div class="score-row">
+                                                                                                                    <div class="score-info">
+                                                                                                                                                    <span class="score-label">
+                                                                                                                                                                                        <span style="display:inline-block;width:0.75rem;height:0.75rem;border-radius:50%;background:var(--neutral)"></span>
+                                                                                                                                                                                        Neutral
+                                                                                                                                                      </span>
+                                                                                                                                                    <span id="neutralScoreValue">0%</span>
+                                                                                                                      </div>div>
+                                                                                                                    <div class="bar-container">
+                                                                                                                                                    <div class="bar-fill neutral" id="neutralBar" style="width: 0%"></div>div>
+                                                                                                                      </div>div>
+                                                                                          </div>div>
+                                                                
+                                                                                        <!-- Negative Score -->
+                                                                                        <div class="score-row">
+                                                                                                                    <div class="score-info">
+                                                                                                                                                    <span class="score-label">
+                                                                                                                                                                                        <span style="display:inline-block;width:0.75rem;height:0.75rem;border-radius:50%;background:var(--negative)"></span>
+                                                                                                                                                                                        Negative
+                                                                                                                                                      </span>
+                                                                                                                                                    <span id="negativeScoreValue">0%</span>
+                                                                                                                      </div>div>
+                                                                                                                    <div class="bar-container">
+                                                                                                                                                    <div class="bar-fill negative" id="negativeBar" style="width: 0%"></div>div>
+                                                                                                                      </div>div>
+                                                                                          </div>div>
+                                                                </div>div>
+                                            </div>div>
+                            </div>div>
+                </div>div>
+      </main>
+  
+      <footer>
+                <p>&copy; 2026 Sentiment Pulse. Powered by Advanced Deep Learning & NLP APIs. All analysis run locally and securely.</p>p>
+      </footer>
+
+        <script>
+                  function switchTab(tabId) {
+                                // Hide all tab content
+                                const tabContents = document.querySelectorAll('.tab-content');
+                                tabContents.forEach(content => content.classList.remove('active'));
+
+                                // Remove active class from all tab buttons
+                                const tabButtons = document.querySelectorAll('.tab-btn');
+                                tabButtons.forEach(btn => btn.classList.remove('active'));
+
+                                // Show current tab content and set active tab button
+                                document.getElementById(tabId).classList.add('active');
+
+                                // Find the button that calls switchTab with this tabId
+                                const activeBtn = Array.from(tabButtons).find(btn => btn.getAttribute('onclick').includes(tabId));
+                                if (activeBtn) {
+                                                  activeBtn.classList.add('active');
+                                }
+
+                                // Clear any error messages when switching tabs
+                                document.getElementById('errorMessage').style.display = 'none';
+                  }
+
+                  async function analyzeText() {
+                                const textInput = document.getElementById('textInput').value.trim();
+                                if (!textInput) {
+                                                  showError('Please enter some text to analyze.');
+                                                  return;
+                                }
+
+                                setLoading(true, 'Analyzing text sentiment...');
+                                hideError();
+
+                                try {
+                                                  const response = await fetch('/analyze/text', {
+                                                                        method: 'POST',
+                                                                        headers: {
+                                                                                                  'Content-Type': 'application/json',
+                                                                        },
+                                                                        body: JSON.stringify({ text: textInput })
+                                                  });
+
+                                                  const data = await response.json();
+
+                                                  if (!response.ok) {
+                                                                        throw new Error(data.error || 'Failed to analyze text sentiment.');
+                                                  }
+
+                                                  displayResults(data);
+                                } catch (err) {
+                                                  showError(err.message);
+                                                  hideResults();
+                                } finally {
+                                                  setLoading(false);
+                                }
+                  }
+
+                  async function analyzeUrl() {
+                                const urlInput = document.getElementById('urlInput').value.trim();
+                                if (!urlInput) {
+                                                  showError('Please enter a URL to analyze.');
+                                                  return;
+                                }
+
+                                // Simple URL validation
+                                try {
+                                                  new URL(urlInput);
+                                } catch (_) {
+                                                  showError('Please enter a valid URL (including http:// or https://).');
+                                                  return;
+                                }
+
+                                setLoading(true, 'Fetching and analyzing URL content...');
+                                hideError();
+
+                                try {
+                                                  const response = await fetch('/analyze/url', {
+                                                                        method: 'POST',
+                                                                        headers: {
+                                                                                                  'Content-Type': 'application/json',
+                                                                        },
+                                                                        body: JSON.stringify({ url: urlInput })
+                                                  });
+
+                                                  const data = await response.json();
+
+                                                  if (!response.ok) {
+                                                                        throw new Error(data.error || 'Failed to analyze URL sentiment.');
+                                                  }
+
+                                                  displayResults(data);
+                                } catch (err) {
+                                                  showError(err.message);
+                                                  hideResults();
+                                } finally {
+                                                  setLoading(false);
+                                }
+                  }
+
+                  function setLoading(isLoading, text = 'Processing...') {
+                                const overlay = document.getElementById('loadingOverlay');
+                                const loadingText = document.getElementById('loadingText');
+                                const submitTextBtn = document.getElementById('submitText');
+                                const submitUrlBtn = document.getElementById('submitUrl');
+
+                                if (isLoading) {
+                                                  loadingText.innerText = text;
+                                                  overlay.style.display = 'flex';
+                                                  submitTextBtn.disabled = true;
+                                                  submitUrlBtn.disabled = true;
+                                } else {
+                                                  overlay.style.display = 'none';
+                                                  submitTextBtn.disabled = false;
+                                                  submitUrlBtn.disabled = false;
+                                }
+                  }
+
+                  function displayResults(data) {
+                                // Hide placeholder and error, show results container
+                                document.getElementById('placeholderResults').style.display = 'none';
+                                document.getElementById('errorMessage').style.display = 'none';
+
+                                const resultsContainer = document.getElementById('resultsContainer');
+                                resultsContainer.style.display = 'flex';
+
+                                // Set sentiment badge
+                                const badge = document.getElementById('sentimentBadge');
+                                const sentiment = data.sentiment.toLowerCase();
+                                badge.innerText = data.sentiment;
+
+                                // Clear previous sentiment classes
+                                badge.className = 'sentiment-value';
+                                badge.classList.add(sentiment);
+
+                                // Animate progress bars and update score values
+                                animateScore('positive', data.scores.positive);
+                                animateScore('neutral', data.scores.neutral);
+                                animateScore('negative', data.scores.negative);
+                  }
+
+                  function animateScore(type, targetValue) {
+                                const percentage = Math.round(targetValue * 100);
+                                const valueSpan = document.getElementById(`${type}ScoreValue`);
+                                const barFill = document.getElementById(`${type}Bar`);
+
+                                // Instantly update text value
+                                valueSpan.innerText = `${percentage}%`;
+
+                                // Trigger reflow to ensure CSS transition works, then set width
+                                barFill.style.width = '0%';
+                                setTimeout(() => {
+                                                  barFill.style.width = `${percentage}%`;
+                                }, 50);
+                  }
+
+                  function hideResults() {
+                                document.getElementById('resultsContainer').style.display = 'none';
+                  }
+
+                  function showError(message) {
+                                const errDiv = document.getElementById('errorMessage');
+                                const errText = document.getElementById('errorText');
+                                errText.innerText = message;
+                                errDiv.style.display = 'flex';
+                                // Scroll to error if not in viewport
+                                errDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }
+
+                  function hideError() {
+                                document.getElementById('errorMessage').style.display = 'none';
+                  }
+        </script>
+  </body>
+</html>html>
