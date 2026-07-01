@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/analyze/text"
+  to = "/.netlify/functions/analyze"
+  status = 200
+
+[[redirects]]
+  from = "/analyze/url"
+  to = "/.netlify/functions/analyze"
+  status = 200
+

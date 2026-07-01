@@ -538,11 +538,11 @@
                                 <div class="logo-icon">
                                                   <svg viewBox="0 0 24 24">
                                                                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10h3l-4 4-4-4h3V8h2v4z"/>
-                                                  </svg>svg>
-                                </div>div>
+                                                  </svg>
+                                </div>
                                 <h1>Sentiment Pulse</h1>
-                  </div>div>
-                <p class="subtitle">Deep learning models analyzing sentence emotional variance in real-time</p>p>
+                  </div>
+                <p class="subtitle">Deep learning models analyzing sentence emotional variance in real-time</p>
         </header>
   
       <main>
@@ -553,70 +553,70 @@
                                                                       <button class="tab-btn active" onclick="switchTab('text-tab')">
                                                                                                 <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                                                                                  </svg>svg>
+                                                                                                  </svg>
                                                                                                 Text Input
-                                                                      </button>button>
+                                                                      </button>
                                                                       <button class="tab-btn" onclick="switchTab('url-tab')">
                                                                                                 <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                                                                                                  </svg>svg>
+                                                                                                  </svg>
                                                                                                 URL Analysis
-                                                                      </button>button>
-                                                </div>div>
+                                                                      </button>
+                                                </div>
 
                                                 <!-- Text Tab -->
                                                 <div id="text-tab" class="tab-content active">
-                                                                      <label for="textInput">Enter text for analysis</label>label>
+                                                                      <label for="textInput">Enter text for analysis</label>
                                                                       <textarea id="textInput" rows="6" placeholder="Type or paste your content here... (e.g., 'The service was incredibly fast and the staff was extremely friendly, but the prices were a bit high.')"></textarea>
                                                                       <button class="btn-submit" id="submitText" onclick="analyzeText()">
                                                                                                 <span>Analyze Sentiment</span>
                                                                                               <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                                                                                </svg>svg>
-                                                                      </button>button>
-                                                </div>div>
+                                                                                                </svg>
+                                                                      </button>
+                                                </div>
                               
                                               <!-- URL Tab -->
                                               <div id="url-tab" class="tab-content">
-                                                                  <label for="urlInput">Enter article or webpage URL</label>label>
+                                                                  <label for="urlInput">Enter article or webpage URL</label>
                                                                   <div class="url-input-group">
                                                                                           <input type="url" id="urlInput" placeholder="https://example.com/article" />
-                                                                  </div>div>
+                                                                  </div>
                                                                   <button class="btn-submit" id="submitUrl" onclick="analyzeUrl()">
                                                                                           <span>Fetch & Analyze</span>
                                                                                           <svg style="width:1.25rem;height:1.25rem" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                                                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                                                                            </svg>svg>
-                                                                  </button>button>
-                                              </div>div>
-                              </div>div>
+                                                                                            </svg>
+                                                                  </button>
+                                              </div>
+                              </div>
                 
                             <!-- Results Panel -->
                             <div class="card" style="min-height: 450px;">
                                             <div class="loading-overlay" id="loadingOverlay">
-                                                                <div class="spinner"></div>div>
-                                                                <div class="loading-text" id="loadingText">Analyzing input...</div>div>
-                                            </div>div>
+                                                                <div class="spinner"></div>
+                                                                <div class="loading-text" id="loadingText">Analyzing input...</div>
+                                            </div>
                             
                                             <div class="error-message" id="errorMessage">
                                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                                                </svg>svg>
+                                                                </svg>
                                                                 <span id="errorText">An error occurred during analysis.</span>
-                                            </div>div>
+                                            </div>
                             
                                             <div class="placeholder-results" id="placeholderResults">
                                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                                                                </svg>svg>
+                                                                </svg>
                                                                 <p>Enter text or a URL and run analysis to visualize real-time sentiment metrics.</p>
-                                            </div>div>
+                                            </div>
                             
                                             <div class="results-container" id="resultsContainer">
                                                                 <div class="sentiment-badge-wrapper">
                                                                                         <span class="badge-title">Overall Sentiment</span>
-                                                                                        <div class="sentiment-value positive" id="sentimentBadge">Positive</div>div>
-                                                                </div>div>
+                                                                                        <div class="sentiment-value positive" id="sentimentBadge">Positive</div>
+                                                                </div>
                                             
                                                                 <div class="scores-list">
                                                                                         <!-- Positive Score -->
@@ -627,11 +627,11 @@
                                                                                                                                                                                         Positive
                                                                                                                                                       </span>
                                                                                                                                                     <span id="positiveScoreValue">0%</span>
-                                                                                                                      </div>div>
+                                                                                                                      </div>
                                                                                                                     <div class="bar-container">
-                                                                                                                                                    <div class="bar-fill positive" id="positiveBar" style="width: 0%"></div>div>
-                                                                                                                      </div>div>
-                                                                                          </div>div>
+                                                                                                                                                    <div class="bar-fill positive" id="positiveBar" style="width: 0%"></div>
+                                                                                                                      </div>
+                                                                                          </div>
                                                                 
                                                                                         <!-- Neutral Score -->
                                                                                         <div class="score-row">
@@ -641,11 +641,11 @@
                                                                                                                                                                                         Neutral
                                                                                                                                                       </span>
                                                                                                                                                     <span id="neutralScoreValue">0%</span>
-                                                                                                                      </div>div>
+                                                                                                                      </div>
                                                                                                                     <div class="bar-container">
-                                                                                                                                                    <div class="bar-fill neutral" id="neutralBar" style="width: 0%"></div>div>
-                                                                                                                      </div>div>
-                                                                                          </div>div>
+                                                                                                                                                    <div class="bar-fill neutral" id="neutralBar" style="width: 0%"></div>
+                                                                                                                      </div>
+                                                                                          </div>
                                                                 
                                                                                         <!-- Negative Score -->
                                                                                         <div class="score-row">
@@ -655,19 +655,19 @@
                                                                                                                                                                                         Negative
                                                                                                                                                       </span>
                                                                                                                                                     <span id="negativeScoreValue">0%</span>
-                                                                                                                      </div>div>
+                                                                                                                      </div>
                                                                                                                     <div class="bar-container">
-                                                                                                                                                    <div class="bar-fill negative" id="negativeBar" style="width: 0%"></div>div>
-                                                                                                                      </div>div>
-                                                                                          </div>div>
-                                                                </div>div>
-                                            </div>div>
-                            </div>div>
-                </div>div>
+                                                                                                                                                    <div class="bar-fill negative" id="negativeBar" style="width: 0%"></div>
+                                                                                                                      </div>
+                                                                                          </div>
+                                                                </div>
+                                            </div>
+                            </div>
+                </div>
       </main>
   
       <footer>
-                <p>&copy; 2026 Sentiment Pulse. Powered by Advanced Deep Learning & NLP APIs. All analysis run locally and securely.</p>p>
+                <p>&copy; 2026 Sentiment Pulse. Powered by Advanced Deep Learning & NLP APIs. All analysis run locally and securely.</p>
       </footer>
 
         <script>
@@ -843,4 +843,4 @@
                   }
         </script>
   </body>
-</html>html>
+</html>
